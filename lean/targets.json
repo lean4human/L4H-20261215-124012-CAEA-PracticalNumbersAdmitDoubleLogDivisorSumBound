@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-124012-CAEA-PracticalNumbersAdmitDoubleLogDivisorSumBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6100728f315297743ef8aea688bbce735be6c54101fdbfdf37c42cb8b157afc4",
+      "source": {
+        "revision": "3c652c9472923887686da36200a4460a11ce8eaf",
+        "path": "README.md",
+        "sha256": "660f08d35a5c3c2ad0d55c228aead8c210a7ffe1901ae134ac576934599408a7",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 172, item 13, the conjecture on infinitely many practical numbers",
+        "prior_credit": "Wouter van Doorn and GPT-6 Astra Pro prove a constant times the square of the double logarithm on an unbounded family. The first claim was posted by Liam Price. Vose’s earlier result concerns a weaker bound on a constructed sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real constant $c\\ge1$ such that $h(m)<(\\log\\log m)^c$ for infinitely many practical integers $m$?",
+          "title": "A double-logarithmic power bound for divisor sums on infinitely many practical numbers",
+          "value": "Tracks a uniform bound for the hardest sum in each member of an unbounded family of practical numbers."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c\\ge1$，使无穷多个实用数 $m$ 满足 $h(m)<(\\log\\log m)^c$？",
+          "title": "无穷多个实用数的互异因子和项数的双对数幂上界",
+          "value": "核验一族无界实用数中每个数最难表示的目标整数所需的项数。"
+        }
+      }
+    }
+  }
 }
