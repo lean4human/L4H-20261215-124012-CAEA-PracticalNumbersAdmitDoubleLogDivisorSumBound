@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a sum of distinct positive divisors of $m$.",
+      "id": "distinct-divisors",
+      "lean_fragment": "∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $t$ with $1 \\le t < m$",
+      "id": "coverage",
+      "lean_fragment": "∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "正整数 $m$ 若满足每个 $1 \\le t < m$ 的整数 $t$ 都可表示为 $m$ 的互异正因子之和，就称为实用数。",
+      "id": "practicality",
+      "lean_fragment": "0 < n ∧ ∃ k : ℕ, erdos18Covers n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For practical $m$, let $h(m)$ be the least nonnegative integer $k$ such that every such $t$ has a representation with at most $k$ summands. The summands may depend on $t$.",
+      "id": "least-bound",
+      "lean_fragment": "sInf {k : ℕ | erdos18Covers n k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant $c\\ge1$ such that $h(m)<(\\log\\log m)^c$ for infinitely many practical integers $m$?",
+      "id": "bound-en",
+      "lean_fragment": "∃ c : ℝ, 1 ≤ c ∧\n    ∀ N : ℕ, ∃ m : ℕ, N < m ∧ erdos18Practical m ∧\n      (erdos18H m : ℝ) < (Real.log (Real.log (m : ℝ))) ^ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在实常数 $c\\ge1$，使无穷多个实用数 $m$ 满足 $h(m)<(\\log\\log m)^c$？",
+      "id": "bound-zh",
+      "lean_fragment": "∃ c : ℝ, 1 ≤ c ∧\n    ∀ N : ℕ, ∃ m : ℕ, N < m ∧ erdos18Practical m ∧\n      (erdos18H m : ℝ) < (Real.log (Real.log (m : ℝ))) ^ c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47459fcb12b2f5813a879e10dedf30eafdc1344d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks for a single real exponent that works for arbitrarily large practical numbers. It measures each practical number by the least term bound that works for every smaller positive integer, allowing the choice of divisors to depend on the integer represented.",
+      "credit": "Paul Erdős posed the conjecture and credited Srinivasan with naming practical numbers. M. D. Vose obtained a square root of the logarithm bound on a constructed sequence, and Hisashi Yokota showed that this order is sharp on that sequence. Liam Price posted the earliest claim listed for this conjecture on the problem forum, crediting GPT-5.6 Sol Pro. Wouter van Doorn and GPT-6 Astra Pro gave a written proof with an explicit constant times the square of the double logarithm.",
+      "motivation": "Erdős sought practical numbers for which every smaller positive integer can be written as a sum of few distinct positive divisors. He connected this question to finding short representations of rational numbers as sums of distinct unit fractions.",
+      "statement": "Does there exist a real constant $c\\ge1$ such that $h(m)<(\\log\\log m)^c$ for infinitely many practical integers $m$?",
+      "title": "A double-logarithmic power bound for divisor sums on infinitely many practical numbers"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求同一个实指数适用于任意大的实用数。对每个实用数，它取覆盖所有较小正整数所需的最小统一项数上界，并允许各个整数选用不同的因子。",
+      "credit": "Paul Erdős 提出猜想，并将实用数的命名归于 Srinivasan。M. D. Vose 在一条构造序列上给出对数平方根阶的上界，Hisashi Yokota 证明这个阶在该序列上最优。Liam Price 在题目论坛发布了此猜想最早收录的解答声明，并注明使用 GPT-5.6 Sol Pro。Wouter van Doorn 与 GPT-6 Astra Pro 给出了带显式常数的双对数平方界的书面证明。",
+      "motivation": "Erdős 寻找这样一族实用数，使每个比它小的正整数都能表示为少量互异正因子之和。他把这个问题与用少量互异单位分数表示有理数联系起来。",
+      "statement": "是否存在实常数 $c\\ge1$，使无穷多个实用数 $m$ 满足 $h(m)<(\\log\\log m)^c$？",
+      "title": "无穷多个实用数的互异因子和项数的双对数幂上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-124012-CAEA-PracticalNumbersAdmitDoubleLogDivisorSumBound",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the strict target interval is empty, so k = 0 is feasible and h(1) = 0. For practical n ≥ 2 the target 1 forces any feasible k to be at least 1, so adding the target n with the singleton {n} leaves the feasible bounds identical. Arbitrarily large thresholds allow m > exp(exp(1)), where the double logarithm exceeds 1, and equality in the final inequality never qualifies.",
+    "correspondence": {
+      "conclusion": "One c must work for every threshold N. For each N a practical m strictly greater than N must satisfy the strict real inequality h(m) < (ln ln m)^c, where the natural term count is embedded in the reals.",
+      "correspondence": "An original distinct sum gives a finite set of its summands, and any Lean finite set in the divisor set enumerates one such sum. A common term bound exists as soon as every target has a representation, since `n.divisors.card` bounds every witness. Natural well-ordering gives the least feasible bound, and a subset of the natural numbers is infinite exactly when it is unbounded.",
+      "definitions": "For positive n, `erdos18Represents` chooses a finite subset of positive divisors with sum t and cardinality at most k. `erdos18Covers` uses that same k for every positive t < n. `erdos18Practical` requires positivity and at least one such k, and `erdos18H` takes the least feasible k.",
+      "hypotheses": "A candidate c is real and may equal 1. Each m is a positive natural number with a feasible uniform term bound, as expressed by `erdos18Practical`. For fixed m the only targets are positive natural numbers strictly below m, as read from the source’s divisor sum convention and the 1981 statement.",
+      "reviewer": "site-review-hVoBduYSdng63YQDJpptINygCXfXbsoi40EKgwQmDzc",
+      "scope": "This target is the infinitely-many-practical-numbers conjecture in the first paragraph of item 13. The factorial estimates and the questions about champions and r-champions on the same page are separate. The 1981 equation provides earlier context and the 2026 Theorem 1.1 supplies a written affirmative answer.",
+      "source_statement": "Erdős’s 1995 printed page 172, item 13, asks whether there is a constant c ≥ 1 such that h(m) < (log log m)^c for infinitely many m. The preceding sentences define h(m) as the smallest common term bound when it exists and call exactly those m practical."
+    },
+    "dependencies": "The matching uses Mathlib’s positive divisor finset for positive naturals, finite-set cardinality and sum, well-ordering of ℕ for a nonempty `sInf`, and the real cast, natural logarithm and real power. The 2026 written theorem supports the affirmative answer independently of those definitions.",
+    "domains": "`n`, `m`, `t`, `k` and `N` are natural numbers. Positivity of the divisor base follows from `erdos18Practical`, and `0 < t → t < n` picks out the positive integers below n. `Real.log` is the natural logarithm, and the natural term count is cast to ℝ for comparison with the real power of exponent c.",
+    "nonvacuity": "For practical n the k supplied by `erdos18Practical` belongs to the set whose infimum defines h(n). For example, 6 is practical and h(6) = 2 since {2, 3} represents 5 while no divisor equals 5. For any N the 2026 theorem supplies an m past N with ln ln m > 14/ln 2, yielding a strict witness at c = 3.",
+    "preparer": "site-publication-47459fcb12b2f5813a879e10dedf30eafdc1344d",
+    "reviewer": "site-review-hVoBduYSdng63YQDJpptINygCXfXbsoi40EKgwQmDzc",
+    "source_sha256": "9ed2f2e317963ba386e1cd8467223e2a3b51a3c8608f01d7e9f88713e6a7795f",
+    "target_digest": "6100728f315297743ef8aea688bbce735be6c54101fdbfdf37c42cb8b157afc4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 172, item 13, the conjecture on infinitely many practical numbers",
+    "path": "README.md",
+    "prior_credit": "Wouter van Doorn and GPT-6 Astra Pro prove a constant times the square of the double logarithm on an unbounded family. The first claim was posted by Liam Price. Vose’s earlier result concerns a weaker bound on a constructed sequence.",
+    "revision": "47459fcb12b2f5813a879e10dedf30eafdc1344d",
+    "sha256": "9ed2f2e317963ba386e1cd8467223e2a3b51a3c8608f01d7e9f88713e6a7795f"
+  },
+  "source_digest": "9ed2f2e317963ba386e1cd8467223e2a3b51a3c8608f01d7e9f88713e6a7795f",
+  "sources": {
+    "README.md": {
+      "sha256": "9ed2f2e317963ba386e1cd8467223e2a3b51a3c8608f01d7e9f88713e6a7795f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdos18Represents (n k t : ℕ) : Prop :=\n  ∃ D : Finset ℕ, D ⊆ n.divisors ∧ D.card ≤ k ∧ D.sum id = t\n\ndef erdos18Covers (n k : ℕ) : Prop :=\n  ∀ t : ℕ, 0 < t → t < n → erdos18Represents n k t\n\nnoncomputable def erdos18H (n : ℕ) : ℕ :=\n  sInf {k : ℕ | erdos18Covers n k}\n\ndef erdos18Practical (n : ℕ) : Prop :=\n  0 < n ∧ ∃ k : ℕ, erdos18Covers n k\n\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 1 ≤ c ∧\n    ∀ N : ℕ, ∃ m : ℕ, N < m ∧ erdos18Practical m ∧\n      (erdos18H m : ℝ) < (Real.log (Real.log (m : ℝ))) ^ c\n",
+    "state": "preparing",
+    "target_digest": "6100728f315297743ef8aea688bbce735be6c54101fdbfdf37c42cb8b157afc4"
+  },
+  "target_id": "proposition"
+}
