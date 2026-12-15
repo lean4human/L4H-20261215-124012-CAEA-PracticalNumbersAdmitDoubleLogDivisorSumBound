@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6100728f315297743ef8aea688bbce735be6c54101fdbfdf37c42cb8b157afc4",
-      "source": {
-        "revision": "47459fcb12b2f5813a879e10dedf30eafdc1344d",
-        "path": "README.md",
-        "sha256": "9ed2f2e317963ba386e1cd8467223e2a3b51a3c8608f01d7e9f88713e6a7795f",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 172, item 13, the conjecture on infinitely many practical numbers",
-        "prior_credit": "Wouter van Doorn and GPT-6 Astra Pro prove a constant times the square of the double logarithm on an unbounded family. The first claim was posted by Liam Price. Vose’s earlier result concerns a weaker bound on a constructed sequence."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real constant $c\\ge1$ such that $h(m)<(\\log\\log m)^c$ for infinitely many practical integers $m$?",
@@ -35,7 +23,43 @@
           "title": "无穷多个实用数的互异因子和项数的双对数幂上界",
           "value": "核验一族无界实用数中每个数最难表示的目标整数所需的项数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At n = 1 the strict target interval is empty, so k = 0 is feasible and h(1) = 0. For practical n ≥ 2 the target 1 forces any feasible k to be at least 1, so adding the target n with the singleton {n} leaves the feasible bounds identical. Arbitrarily large thresholds allow m > exp(exp(1)), where the double logarithm exceeds 1, and equality in the final inequality never qualifies.",
+        "correspondence": {
+          "conclusion": "One c must work for every threshold N. For each N a practical m strictly greater than N must satisfy the strict real inequality h(m) < (ln ln m)^c, where the natural term count is embedded in the reals.",
+          "correspondence": "An original distinct sum gives a finite set of its summands, and any Lean finite set in the divisor set enumerates one such sum. A common term bound exists as soon as every target has a representation, since `n.divisors.card` bounds every witness. Natural well-ordering gives the least feasible bound, and a subset of the natural numbers is infinite exactly when it is unbounded.",
+          "definitions": "For positive n, `erdos18Represents` chooses a finite subset of positive divisors with sum t and cardinality at most k. `erdos18Covers` uses that same k for every positive t < n. `erdos18Practical` requires positivity and at least one such k, and `erdos18H` takes the least feasible k.",
+          "hypotheses": "A candidate c is real and may equal 1. Each m is a positive natural number with a feasible uniform term bound, as expressed by `erdos18Practical`. For fixed m the only targets are positive natural numbers strictly below m, as read from the source’s divisor sum convention and the 1981 statement.",
+          "reviewer": "site-review-hVoBduYSdng63YQDJpptINygCXfXbsoi40EKgwQmDzc",
+          "scope": "This target is the infinitely-many-practical-numbers conjecture in the first paragraph of item 13. The factorial estimates and the questions about champions and r-champions on the same page are separate. The 1981 equation provides earlier context and the 2026 Theorem 1.1 supplies a written affirmative answer.",
+          "source_statement": "Erdős’s 1995 printed page 172, item 13, asks whether there is a constant c ≥ 1 such that h(m) < (log log m)^c for infinitely many m. The preceding sentences define h(m) as the smallest common term bound when it exists and call exactly those m practical."
+        },
+        "dependencies": "The matching uses Mathlib’s positive divisor finset for positive naturals, finite-set cardinality and sum, well-ordering of ℕ for a nonempty `sInf`, and the real cast, natural logarithm and real power. The 2026 written theorem supports the affirmative answer independently of those definitions.",
+        "domains": "`n`, `m`, `t`, `k` and `N` are natural numbers. Positivity of the divisor base follows from `erdos18Practical`, and `0 < t → t < n` picks out the positive integers below n. `Real.log` is the natural logarithm, and the natural term count is cast to ℝ for comparison with the real power of exponent c.",
+        "evidence": {
+          "audit_sha256": "997a6d6559c7d983f915f346946c0c407dfffdd5d932a8d6f516d098c52c51fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c3f6aaa17b66256033fcebd11ad51e006f839049594edfc76585ebf21f30d36"
+        },
+        "nonvacuity": "For practical n the k supplied by `erdos18Practical` belongs to the set whose infimum defines h(n). For example, 6 is practical and h(6) = 2 since {2, 3} represents 5 while no divisor equals 5. For any N the 2026 theorem supplies an m past N with ln ln m > 14/ln 2, yielding a strict witness at c = 3.",
+        "preparer": "site-publication-47459fcb12b2f5813a879e10dedf30eafdc1344d",
+        "reviewer": "site-review-hVoBduYSdng63YQDJpptINygCXfXbsoi40EKgwQmDzc",
+        "source_sha256": "9ed2f2e317963ba386e1cd8467223e2a3b51a3c8608f01d7e9f88713e6a7795f",
+        "target_digest": "6100728f315297743ef8aea688bbce735be6c54101fdbfdf37c42cb8b157afc4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 172, item 13, the conjecture on infinitely many practical numbers",
+        "path": "README.md",
+        "prior_credit": "Wouter van Doorn and GPT-6 Astra Pro prove a constant times the square of the double logarithm on an unbounded family. The first claim was posted by Liam Price. Vose’s earlier result concerns a weaker bound on a constructed sequence.",
+        "revision": "47459fcb12b2f5813a879e10dedf30eafdc1344d",
+        "sha256": "9ed2f2e317963ba386e1cd8467223e2a3b51a3c8608f01d7e9f88713e6a7795f"
+      },
+      "state": "ready",
+      "target_digest": "6100728f315297743ef8aea688bbce735be6c54101fdbfdf37c42cb8b157afc4"
     }
   }
 }
